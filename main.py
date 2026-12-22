@@ -5,7 +5,7 @@ from threading import Thread
 
 app = Flask(name)
 
-@app.route(”/“)
+@app.route("/")
 def home():
     return ”Rare Fruit Alert is running!“
 
