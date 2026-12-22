@@ -7,7 +7,7 @@ app = Flask(name)
 
 @app.route("/")
 def home():
-    return ”Rare Fruit Alert is running!“
+    return "Rare Fruit Alert is running!"
 
 def send_test_message():
     webhook = os.getenv(”DISCORD_WEBHOOK_URL“)
