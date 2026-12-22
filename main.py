@@ -3,11 +3,13 @@ import requests
 from flask import Flask
 from threading import Thread
 
-app = Flask(name)
+app = Flask(__name__)
+
 
 @app.route("/")
 def home():
     return "Rare Fruit Alert is running!"
+
 
 def send_test_message():
     webhook = os.getenv("DISCORD_WEBHOOK_URL")
@@ -20,7 +22,7 @@ def send_test_message():
         response = requests.post(
             webhook,
             json={
-                "content": "🌌 Rare Fruit Alert เริ่มทำงานแล้ว! ระบบเชื่อมต่อ Discord สำเร็จ"
+                "content": "Rare Fruit Alert: Discord connection successful!"
             },
             timeout=15
         )
@@ -31,9 +33,15 @@ def send_test_message():
             print("Discord message failed:", response.status_code)
 
     except Exception as error:
-        print(”Discord connection error:", str(error))
+        print("Discord connection error:", str(error))
 
-if name == "main":
-    Thread(target=send_test_message).start()
+
+if __name__ == "__main__":
+    Thread(target=send_test_message, daemon=True).start()
+
     port = int(os.environ.get("PORT", 10000))
-    app.run(host="0.0.0.0", port=port)
+
+    app.run(
+        host="0.0.0.0",
+        port=port
+    )
